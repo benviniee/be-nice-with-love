@@ -1,12 +1,21 @@
 // SUPABASE CONNECTION
+
 const SUPABASE_URL = "https://gnkdpgrrzyryoztofkzq.supabase.co";
 const SUPABASE_KEY = "sb_publishable_agkH1sd671Ge4knEhEEgyA__ooqvyjL";
 
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-    SUPABASE_KEY
-);
 
+const supabaseClient = window.supabase.createClient(
+
+    SUPABASE_URL,
+
+        SUPABASE_KEY
+    
+    );
+
+
+// TEST SUPABASE CONNECTION
+
+    console.log("Supabase connection initialized!");
 
 // =====================================================
 // 1. GET THE HTML ELEMENTS
