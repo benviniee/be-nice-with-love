@@ -1,3 +1,13 @@
+// SUPABASE CONNECTION
+const SUPABASE_URL = "https://gnkdpgrrzyryoztofkzq.supabase.co";
+const SUPABASE_KEY = "sb_publishable_agkH1sd671Ge4knEhEEgyA__ooqvyjL";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+
 // =====================================================
 // 1. GET THE HTML ELEMENTS
 // =====================================================
@@ -9,6 +19,9 @@ const songInput = document.getElementById("song");
 
 const previewButton = document.getElementById("previewButton");
 const editButton = document.getElementById("editButton");
+const saveButton = document.getElementById("saveButton");
+const shareResult = document.getElementById("shareResult");
+const shareLink = document.getElementById("shareLink");
 
 const previewSection = document.getElementById("previewSection");
 const previewGreeting = document.getElementById("previewGreeting");
@@ -96,4 +109,61 @@ editButton.addEventListener("click", function () {
     document.querySelector(".editor-section").scrollIntoView({
         behavior: "smooth"
     });
+});
+
+
+// =====================================================
+// 5. SAVE THE LETTER AND CREATE A SHAREABLE LINK
+// =====================================================
+
+saveButton.addEventListener("click", async function () {
+
+    saveButton.disabled = true;
+    saveButton.textContent = "Saving...";
+
+    const recipient = recipientInput.value.trim();
+    const message = messageInput.value.trim();
+    const sender = senderInput.value.trim();
+    const song = songInput.value.trim();
+
+    const selectedStyle = document.querySelector(
+        'input[name="letterStyle"]:checked'
+    ).value;
+
+    const greeting = recipient
+        ? "Dear " + recipient + ","
+        : "Dear you,";
+
+    const { data, error } = await supabaseClient.rpc(
+        "create_letter",
+        {
+            p_recipient_name: recipient || "you",
+            p_greeting: greeting,
+            p_message: message,
+            p_signature: sender,
+            p_song_url: song,
+            p_delivery_style: selectedStyle
+        }
+    );
+
+    if (error) {
+        alert("Sorry, your letter could not be saved. Please try again.");
+        console.error(error);
+
+        saveButton.disabled = false;
+        saveButton.textContent = "Save & Create Link";
+        return;
+    }
+
+    const letterURL = window.location.origin +
+        window.location.pathname +
+        "?id=" + data;
+
+    shareLink.href = letterURL;
+    shareLink.textContent = letterURL;
+
+    shareResult.hidden = false;
+
+    saveButton.textContent = "Letter Saved!";
+
 });

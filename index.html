@@ -120,17 +120,30 @@
                     </p>
                </div>
 
-            <button type="button" class="secondary-button" id="editButton">
-                Edit my letter
-            </button>
+               <button type="button" class="secondary-button" id="editButton">
+                     Edit my letter
+                </button>
+
+               <button type="button" id="saveButton">
+                     Save & Create Link
+               </button>
+
+               <p id="shareResult" hidden>
+                     Your letter is ready!
+               <a id="shareLink" href="#" target="_blank">
+                     Open your letter
+               </a>
+           </p>
+
         </section>
     </main>
 
     <footer class="site-footer">
         <!-- TYPE YOUR OWN FOOTER SENTENCE HERE. -->
-        <p>Made with a little love.</p>
+        <p>Made with love.♡</p>
     </footer>
 
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="script.js"></script>
 </body>
 </html>
