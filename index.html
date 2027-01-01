@@ -1,153 +1,399 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- CHANGE THIS to the name you want shown in the browser tab. -->
-    <title>Be:nice with love.</title>
+  <title>Be:nice with love.</title>
 
-    <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-    <header class="site-header">
-        <div class="page-width">
-            <h1>Be:nice with love.</h1>
 
-            <p class="tagline">A little space to send someone love.</p>
-        </div>
+  <!-- WELCOME SCREEN -->
+
+  <section class="welcome-screen" id="welcomeScreen">
+
+    <div class="welcome-content">
+
+      <h1>Be:nice with love.</h1>
+
+      <p class="welcome-small">A little something for you.</p>
+
+      <h2>Some words are worth sharing.</h2>
+
+      <p>
+        Write a letter, choose some flowers,
+        and send a little love to someone special.
+      </p>
+
+      <button type="button" id="beginButton">
+        Begin ♡
+      </button>
+
+    </div>
+
+  </section>
+
+
+  <!-- MAIN WEBSITE -->
+
+  <div id="mainWebsite" hidden>
+
+    <header class="site-header">
+
+      <div class="page-width">
+
+        <h1>Be:nice with love.</h1>
+
+        <p class="tagline">
+          A little space to send someone love.
+        </p>
+
+      </div>
+
     </header>
 
+
     <main class="page-width">
-        <section class="intro">
-            <h2>A letter, just for you.</h2>
 
-            <p>Write something meaningful and send it to someone special.</p>
-        </section>
+      <section class="intro">
 
-        <section class="editor-section">
-            <h2>Create your letter</h2>
+        <h2>A letter, just for you.</h2>
 
-            <div class="form-group">
-                <label for="recipient">Receiver's name</label>
-                <input
-                    type="text"
-                    id="recipient"
-                    placeholder="Type their name here"
-                    maxlength="30"
-                >
-            </div>
+        <p>
+          Write something meaningful and send it to someone special.
+        </p>
 
-            <div class="form-group">
-                <label for="sender">Your name</label>
-                <!-- The sender's name is typed here. -->
-                <input
-                    type="text"
-                    id="sender"
-                    placeholder="Type your name here"
-                    maxlength="30"
-                >
-            </div>
+      </section>
 
-            <div class="form-group">
-                <label for="message">Your letter</label>
-                <textarea
-                    id="message"
-                    rows="9"
-                    placeholder="Start writing your letter..."
-                ></textarea>
-            </div>
 
-            <div class="form-group">
-                <label for="song">Song URL (optional)</label>
-                <input
-                    type="url"
-                    id="song"
-                    placeholder="Paste your song link here"
-                >
-                <small>The song link will appear with the letter.</small>
-            </div>
+      <!-- LETTER EDITOR -->
 
-            <div class="form-group">
-                <label>How should the letter open?</label>
+      <section class="editor-section">
 
-                <div class="choice-row">
-                    <label class="choice">
-                        <input type="radio" name="letterStyle" value="direct" checked>
-                        Direct letter
-                    </label>
+        <h2>Create your letter</h2>
 
-                    <label class="choice">
-                        <input type="radio" name="letterStyle" value="envelope">
-                        Open an envelope
-                    </label>
-                </div>
-            </div>
 
-            <button type="button" id="previewButton">Preview my letter</button>
-        </section>
+        <div class="form-group">
 
-        <section class="preview-section" id="previewSection" hidden>
-            <h2>Your preview</h2>
+          <label for="recipient">Receiver's name</label>
 
-            <div class="envelope-area" id="envelopeArea">
-                <button type="button" class="envelope" id="envelopeButton" hidden>
-                    <span>Open your letter</span>
-                </button>
-            </div>
+          <input
+            type="text"
+            id="recipient"
+            placeholder="Type their name here"
+            maxlength="30"
+          >
 
-            <article class="letter-paper" id="letterPaper">
-                <!-- The greeting and letter details are added by JavaScript. -->
-                <p class="letter-to" id="previewGreeting">Dear you,</p>
-                <p class="letter-message" id="previewMessage"></p>
-                <p class="letter-signature" id="previewSignature"></p>
-                <a id="previewSong" href="#" target="_blank" hidden>
-                    Listen to the song
-               </a>
+        </div>
 
-               <div id="musicPlayer" class="music-player" hidden>
-                   <iframe
-                      id="songFrame"
-                      width="100%"
-                      height="100"
-                      frameborder="0"
-                      allow="autoplay; encrypted-media"
-                      allowfullscreen
-                   ></iframe>
 
-                    <audio id="audioPlayer" controls></audio>
+        <div class="form-group">
 
-                    <p id="musicMessage">
-                         If the music does not start, press play.
-                    </p>
-               </div>
+          <label for="sender">Your name</label>
 
-               <button type="button" class="secondary-button" id="editButton">
-                     Edit my letter
-                </button>
+          <input
+            type="text"
+            id="sender"
+            placeholder="Type your name here"
+            maxlength="30"
+          >
 
-               <button type="button" id="saveButton">
-                     Save & Create Link
-               </button>
+        </div>
 
-               <p id="shareResult" hidden>
-                     Your letter is ready!
-               <a id="shareLink" href="#" target="_blank">
-                     Open your letter
-               </a>
-           </p>
 
-        </section>
-    </main>
+        <div class="form-group">
 
-    <footer class="site-footer">
-        <!-- TYPE YOUR OWN FOOTER SENTENCE HERE. -->
-        <p>Made with love.♡</p>
-    </footer>
+          <label for="message">Your letter</label>
 
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="script.js"></script>
-    
+          <textarea
+            id="message"
+            rows="9"
+            placeholder="Start writing your letter..."
+          ></textarea>
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label for="song">Song URL (optional)</label>
+
+          <input
+            type="url"
+            id="song"
+            placeholder="Paste your song link here"
+          >
+
+          <small>
+            The song link will appear with the letter.
+          </small>
+
+        </div>
+
+
+        <!-- LETTER STYLE -->
+
+        <div class="form-group">
+
+          <label>How should the letter open?</label>
+
+          <div class="choice-row">
+
+            <label class="choice">
+              <input
+                type="radio"
+                name="letterStyle"
+                value="direct"
+                checked
+              >
+              Direct letter
+            </label>
+
+            <label class="choice">
+              <input
+                type="radio"
+                name="letterStyle"
+                value="envelope"
+              >
+              Open an envelope
+            </label>
+
+          </div>
+
+        </div>
+
+
+        <!-- FLOWER SELECTION -->
+
+        <div class="form-group flower-section">
+
+          <h3>Choose your flowers ♡</h3>
+
+          <p>
+            A little bouquet to accompany your letter.
+            Choose only one.
+          </p>
+
+
+          <div class="flower-grid">
+
+
+            <label class="flower-choice">
+
+              <input
+                type="radio"
+                name="flowerChoice"
+                value="flower-1.webp"
+              >
+
+              <img
+                src="images/flower-1.webp"
+                alt="Pink and peach rose bouquet"
+              >
+
+              <span>Rosy elegance</span>
+
+            </label>
+
+
+            <label class="flower-choice">
+
+              <input
+                type="radio"
+                name="flowerChoice"
+                value="flower-2.webp"
+              >
+
+              <img
+                src="images/flower-2.webp"
+                alt="Pink tulip bouquet"
+              >
+
+              <span>Pink tulips</span>
+
+            </label>
+
+
+            <label class="flower-choice">
+
+              <input
+                type="radio"
+                name="flowerChoice"
+                value="flower-3.webp"
+              >
+
+              <img
+                src="images/flower-3.webp"
+                alt="Colorful flower bouquet"
+              >
+
+              <span>Colorful blooms</span>
+
+            </label>
+
+
+            <label class="flower-choice">
+
+              <input
+                type="radio"
+                name="flowerChoice"
+                value="flower-4.webp"
+              >
+
+              <img
+                src="images/flower-4.webp"
+                alt="Pink and purple bouquet"
+              >
+
+              <span>Blush and lavender</span>
+
+            </label>
+
+
+            <label class="flower-choice">
+
+  <input
+    type="radio"
+    name="flowerChoice"
+    value="flower-5.webp"
+  >
+
+  <img
+    src="images/flower-5.webp"
+    alt="Yellow and pink flower bouquet"
+  >
+
+  <span>Sunshine blooms</span>
+
+</label>
+
+
+<label class="flower-choice">
+
+  <input
+    type="radio"
+    name="flowerChoice"
+    value="flower-6.webp"
+  >
+
+  <img
+    src="images/flower-6.webp"
+    alt="Sunflower bouquet"
+  >
+
+  <span>Golden sunshine</span>
+
+</label>
+
+</div>
+
+</div>
+
+
+<!-- PREVIEW SECTION -->
+
+<section
+  class="preview-section"
+  id="previewSection"
+  hidden
+>
+
+  <h2>Your preview ♡</h2>
+
+  <div class="envelope-area" id="envelopeArea">
+
+    <button
+      type="button"
+      id="envelopeButton"
+      class="envelope-button"
+      hidden
+    >
+      Open your letter
+    </button>
+
+  </div>
+
+
+  <article class="letter-paper" id="letterPaper">
+
+    <p id="previewGreeting"></p>
+
+    <div class="preview-flower-area">
+
+      <img
+        id="previewFlower"
+        src=""
+        alt="Selected flower bouquet"
+        hidden
+      >
+
+    </div>
+
+    <p id="previewMessage"></p>
+
+    <p id="previewSignature"></p>
+
+    <a
+      id="previewSong"
+      href="#"
+      target="_blank"
+      rel="noopener noreferrer"
+      hidden
+    >
+      Listen to the song ♡
+    </a>
+
+  </article>
+
+
+  <button type="button" id="editButton">
+    Edit my letter
+  </button>
+
+  <button type="button" id="saveButton">
+    Save & Create Link
+  </button>
+
+
+  <div id="shareResult" hidden>
+
+    <p>Your letter is ready to share!</p>
+
+    <a id="shareLink" href="#"></a>
+
+    <button type="button" id="copyLinkButton">
+      Copy Link
+    </button>
+
+  </div>
+
+</section>
+
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer class="site-footer">
+
+  <p>Made with love. ♡</p>
+
+</footer>
+
+</div>
+
+
+<!-- SCRIPTS -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script src="script.js"></script>
+
 </body>
+
 </html>
